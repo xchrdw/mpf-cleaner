@@ -1,8 +1,10 @@
 {
   "name": "mpf-cleaner",
   "version": "1.0.0",
+  "type": "module",
   "description": "Removes MPF data from JPEGs locally in the browser",
   "scripts": {
-    "start": "npx serve ."
+    "start": "npx serve .",
+    "test": "node --test"
   }
 }

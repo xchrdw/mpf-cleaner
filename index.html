@@ -7,46 +7,54 @@
     <title>MPF Data Cleaner</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <meta name="theme-color" content="#6366f1">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#0f172a">
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <div class="background-elements">
+    <div class="background-elements" aria-hidden="true">
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
     </div>
 
-    <div class="glass-container">
+    <main class="glass-container">
         <header>
             <h1>MPF Data Cleaner</h1>
-            <p>Select a folder to detect and safely remove Multi-Picture Format (MPF) headers and trailers from JPEG
-                files without quality loss. This fixes upload compression issues with Google Photos.</p>
+            <p>Select a folder or JPEG files to detect and safely remove Multi-Picture Format (MPF) headers and
+                trailers without quality loss. This fixes upload compression issues with Google Photos.</p>
         </header>
 
         <div class="controls">
-            <button id="selectDirBtn" class="primary-btn">
+            <button type="button" id="selectDirBtn" class="primary-btn">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
                 </svg>
-                Select Folder
+                <span id="selectDirLabel">Select Folder</span>
             </button>
-            <button id="cleanBtn" class="warning-btn" disabled>
+            <button type="button" id="rescanBtn" class="secondary-btn" hidden>
+                Rescan
+            </button>
+            <button type="button" id="cleanBtn" class="warning-btn" disabled>
                 Clean MPF Data
+            </button>
+            <button type="button" id="cancelBtn" class="danger-btn" hidden>
+                Cancel
             </button>
         </div>
 
+        <input type="file" id="fileInput" accept=".jpg,.jpeg,image/jpeg" multiple hidden>
+
         <div class="status-panel" id="statusPanel">
-            <p id="statusText">Waiting for folder selection...</p>
-            <div class="progress-bar-container" style="display: none;" id="progressContainer">
-                <div class="progress-bar" id="progressBar"></div>
+            <p id="statusText" role="status" aria-live="polite">Waiting for folder selection...</p>
+            <div class="progress-bar-container" id="progressContainer" hidden>
+                <div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                    aria-valuenow="0" aria-label="Operation progress"></div>
             </div>
         </div>
 
         <div class="results-area">
-            <div class="stats-row" id="statsRow" style="display: none;">
+            <div class="stats-row" id="statsRow" hidden>
                 <div class="stat-box">
                     <span class="stat-val" id="totalFiles">0</span>
                     <span class="stat-label">JPGs Scanned</span>
@@ -57,15 +65,15 @@
                 </div>
             </div>
 
-            <div class="file-list-container">
+            <div class="file-list-container" id="fileListContainer" hidden>
                 <ul id="fileList" class="file-list">
                     <!-- Dynamic list inserted here -->
                 </ul>
             </div>
         </div>
-    </div>
+    </main>
 
-    <script src="app.js"></script>
+    <script type="module" src="app.js"></script>
 </body>
 
 </html>
